@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- PWA / iOS standalone -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0d1117">
+
+  <title>CDN — Registro Profissional</title>
+
+  <!-- Design system -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Page-specific layout: no sidebar, full-width single column -->
+  <style>
+    /* Reset + overflow safeguards (guarantees no horizontal scroll at 375px) */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text); /* canonical token; prompt's --color-text-base does not exist */
+      font-family: var(--font-family-base);
+      margin: 0;
+      min-height: 100vh;
+      /* respect notched / foldable safe areas */
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-wrap: break-word;
+    }
+
+    .pro-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      /* honour notch on the leading/trailing edges */
+      padding-left: max(var(--space-lg), env(safe-area-inset-left));
+      padding-right: max(var(--space-lg), env(safe-area-inset-right));
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pro-header__title {
+      font-weight: var(--font-weight-semibold);
+      min-width: 0; /* allow text to shrink instead of forcing overflow */
+    }
+
+    .pro-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+
+    /* Error screen */
+    .error-screen { text-align: center; padding: var(--space-2xl) var(--space-lg); }
+    .error-screen .error-icon { font-size: 3rem; color: var(--color-danger); }
+
+    /* Loading screen */
+    .loading-screen { text-align: center; padding: var(--space-2xl) var(--space-lg); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .loading-screen__icon { animation: pro-spin 1.2s linear infinite; }
+    }
+    @keyframes pro-spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+  <header class="pro-header">
+    <i class="bi bi-clipboard2-heart-fill" style="font-size:1.5rem;color:var(--color-primary)" aria-hidden="true"></i>
+    <span class="pro-header__title">CDN — Registro Profissional</span>
+    <span id="child-initials" style="margin-left:auto;font-size:var(--text-sm);color:var(--color-text-muted)"></span>
+  </header>
+
+  <main class="pro-container">
+    <!-- Error screen (shown when token invalid) -->
+    <section id="error-screen" class="error-screen" role="alert" aria-live="assertive" hidden>
+      <div class="error-icon"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i></div>
+      <h2>Link Expirado ou Inválido</h2>
+      <p style="color:var(--color-text-muted)">
+        Este link de acesso não é mais válido. Solicite um novo link ao responsável pelo beneficiário.
+      </p>
+    </section>
+
+    <!-- Main form container (shown when token valid) -->
+    <section id="form-container" hidden></section>
+
+    <!-- Loading state -->
+    <section id="loading-screen" class="loading-screen" aria-live="polite" aria-busy="true">
+      <i class="bi bi-hourglass-split loading-screen__icon" style="font-size:2rem;color:var(--color-primary)" aria-hidden="true"></i>
+      <p>Verificando acesso...</p>
+    </section>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/professional.js"></script>
+</body>
+</html>

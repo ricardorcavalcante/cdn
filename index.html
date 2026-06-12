@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="Caderneta Digital de Neurodesenvolvimento — gestão de saúde para TEA.">
+
+  <title>CDN — Caderneta Digital de Neurodesenvolvimento</title>
+
+  <!-- Design system tokens (also @imports Inter via Google Fonts) -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <!-- Component styles -->
+  <link rel="stylesheet" href="assets/css/components.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- ====================== SIDEBAR ====================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-brand">
+        <i class="bi bi-clipboard2-pulse-fill sidebar-brand__icon" aria-hidden="true"></i>
+        <span class="sidebar-brand__title">CDN</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Seções do aplicativo">
+        <button type="button" class="sidebar-nav-btn active" data-tab="profile">
+          <i class="bi bi-person-fill" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Perfil</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="diary">
+          <i class="bi bi-journal-text" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Diário</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="vault">
+          <i class="bi bi-folder2-open" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Documentos</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="tokens">
+          <i class="bi bi-link-45deg" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Tokens</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="dashboard">
+          <i class="bi bi-bar-chart-line-fill" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Painel</span>
+        </button>
+        <button type="button" class="sidebar-nav-btn" data-tab="evaluations">
+          <i class="bi bi-clipboard2-pulse-fill" aria-hidden="true"></i>
+          <span class="sidebar-nav-btn__label">Avaliações</span>
+        </button>
+      </nav>
+
+      <button type="button" class="sidebar-toggle" id="sidebar-toggle"
+              aria-label="Alternar menu de navegação" aria-controls="sidebar" aria-expanded="false">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+    </aside>
+
+    <!-- ====================== MAIN ====================== -->
+    <main class="main-content">
+      <header class="app-header">
+        <h1 class="app-header__title" id="page-title">Perfil</h1>
+        <div class="header-child-info"></div>
+      </header>
+
+      <div id="content" class="content-area" role="region" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <!-- ====================== SCRIPTS ====================== -->
+  <!-- PDF export (html2pdf) — loaded before dossier.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/profile.js"></script>
+  <script src="assets/js/diary.js"></script>
+  <script src="assets/js/vault.js"></script>
+  <script src="assets/js/tokens.js"></script>
+  <script src="assets/js/heatmap.js"></script>
+  <script src="assets/js/evaluations.js"></script>
+  <script src="assets/js/screening.js"></script>
+  <script src="assets/js/sensory.js"></script>
+  <script src="assets/js/timeline.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/dossier.js"></script>
+</body>
+</html>
